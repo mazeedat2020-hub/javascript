@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+     <body>
+        <button onclick="checkday()">Check Day</button>
+
+        <p class="result" id="result">The result will display here</p>
+
+        <!-- <p class="day" id="day"></p> -->
+        <!-- <p class="week" id="week"></p> -->
+        <!-- <p class="weekend" id="weekend"></p> -->
+        <script>
+            // Step 1: Convert a score into a grade Point
+            function getgradepoint(score) {
+                if (score >= 70) {
+                    return 5;
+                } else if (score >= 60) {
+                    return 4;
+                } else if (score >= 50) {
+                    return 3;
+                } else if (score >= 45) {
+                    return 3;
+                } else if (score >= 40) {
+                    return 2;
+                }
+            }
+
+            // Step 2: Ask how many courses did you take this semester
+            let numberofcourses= prompt("how many courses did you take this semester")
+            let totalunits = 0;
+            let totalGradePoints=0;
+
+            for (let i = 1; i <= numberofcourses; i++) {
+                let unit = parseInt(prompt("Course" + i + "; enter the course unit (e.g 2,3)"));
+                let score = parseInt(prompt("Course" + i + "; enter the score (0-100)"));
+
+                let gradepoint = getgradepoint(score);
+                let coursegradepoints = gradepoint * unit;
+
+                totalunits = totalunits + unit;
+                totalGradePoints = totalGradePoints + coursegradepoints;
+
+                console.log("Course" + i + " -> Unit;" + unit + ", Score; " + score + ", Grade Points; " + gradepoint);
+            }
+
+            let cgpa = totalGradePoints / totalunits;
+            console.log("Total units; " + totalunits);
+            console.log("Total Grade Points; " + totalGradePoints);
+            console.log("Your CGPA is; " + cgpa.toFixed(2));
+
+            alert("Your CGPA is; " + cgpa.toFixed(2));
+            
+            // alert("welcome")
+            // console.log("Affliate Marketing")
+            // prompt("What is your name")
+            // let name="Olabisi"
+            // let name="ademola"
+            // let name="Abdul-Lateef"
+            // alert(name)
+            // let my_name= prompt("What is your name")
+            // let my_surname= prompt("What is your surname")
+            // let my_age= prompt("What is my age")
+            // alert("hello" + my_name+" "+ my_surname + my_age)
+            // let x=20
+            // let y=30
+            // let z=x+y
+            // alert(z)
+            // let a= Number("10")
+            // let b= string(20)
+            // alert(a+b).
+          
+
+            // function checkday() {
+            //       let day= prompt("what day is today")
+            // day = day.toLowerCase()
+
+            // let message = ""
+        
+            // if (day === "monday") {
+            //     message ="Today is Monday"
+            // } else if (day === "tuesday") {
+            //     message ="Today is Tuesday"
+            // } else if (day === "wednesday") {
+            //     message ="wednesday is for playing day"
+            // } else if (day === "thursday") {
+            //     message ="thursday is for prayer"
+            // } else if (day === "friday") {
+            //     message ="friday is a good day"
+            // } else if (day === "saturday") {
+            //     message ="normal play day today"
+            // } else if (day === "sunday") {
+            //     message ="sunday is to go to church"
+            // } else{
+            //     message ="oops,that's not part of the day of the week"
+            // }
+
+
+            // document.querySelector(".result").innerText = message
+
+
+            // }
+
+            // for (let i = 10; i < 30; i++ ) {
+            //     console.log(i)
+            // }
+
+        
+
+
+            // function greet(name, surname) {
+            //     alert(name + surname)
+            // }
+            // greet("Olabisi","Adebisi")
+
+            // document.getElementById("day").innerText = "Hello World"
+            // document.querySelector(".week").innerText = "Week 10";
+            // document.querySelector(".weekend").innerHTML = "<b> It is weekend </b> <br/> Let's vibe"
+            // document.getElementsByClassName("week").innerText = "week 2"
+
+        </script>
+     </body>
+</html>
